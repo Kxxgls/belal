@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيادة القلب الحديثة | Cardiology Clinic</title>
+    <!-- استدعاء خط "Cairo" من جوجل -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة أيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* 
+         * متغيرات الألوان ونظام التصميم 
+         */
+        :root {
+            --primary-color: #0d9488; /* لون تركوازي داكن */
+            --secondary-color: #14b8a6; /* لون تركوازي فاتح */
+            --accent-color: #f0fdfa; /* خلفية فاتحة جداً */
+            --text-dark: #1e293b; /* لون النص الأساسي */
+            --text-light: #64748b; /* لون النص الثانوي */
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        /* تنسيقات أساسية */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--accent-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* إزالة التسطير من جميع الروابط وتنسيقها */
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* الترويسة */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .btn-appoint {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-appoint:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* القسم الرئيسي */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 0;
+            min-height: 80vh;
+            background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+        }
+
+        .hero-content {
+            flex: 1;
+            padding-left: 40px;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            line-height: 1.2;
+        }
+
+        .hero-text {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* العناوين العامة */
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .section-desc {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* قسم الخدمات */
+        .services {
+            padding: 80px 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* تنسيق البطاقة (Card) - تم تحسينه ليعمل كرابط بشكل صحيح */
+        .card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            
+            /* تصحيح المحاذاة لضمان ظهور العناصر في الوسط */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            
+            cursor: pointer; /* تحويل المؤشر إلى يد */
+            text-decoration: none; /* إزالة التسطير */
+            color: inherit; /* الحفاظ على لون النص الأصلي */
+        }
+
+        /* تأثيرات الهوفر */
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--secondary-color);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            background-color: #e0f2f1;
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 20px;
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            font-size: 1.25rem;
+        }
+
+        .card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* قسم من نحن */
+        .about {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-img {
+            flex: 1;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-list {
+            margin-top: 20px;
+        }
+
+        .feature-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-dark);
+        }
+
+        .feature-list i {
+            color: var(--secondary-color);
+        }
+
+        /* قسم النصائح */
+        .tips {
+            padding: 80px 0;
+            background-color: var(--accent-color);
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .tip-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .tip-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: rgba(13, 148, 136, 0.2);
+            line-height: 1;
+        }
+
+        /* الفوتر */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        .footer-col p {
+            color: #94a3b8;
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #94a3b8;
+            transition: 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--white);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* الموبايل */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            nav { justify-content: center; flex-direction: column; gap: 15px; }
+            .hero { flex-direction: column-reverse; text-align: center; padding-top: 40px; border-radius: 0; }
+            .hero-content { padding-left: 0; margin-top: 30px; }
+            .hero-title { font-size: 2.2rem; }
+            .hero-text { margin: 0 auto 30px; }
+            .about-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الترويسة -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    عيادة القلب
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#hero">الرئيسية</a></li>
+                    <li><a href="#about">عن القلب</a></li>
+                    <li><a href="#services">خدماتنا</a></li>
+                    <li><a href="#tips">نصائح صحية</a></li>
+                </ul>
+                <a href="#contact" class="btn-appoint">حجز موعد</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- القسم الرئيسي -->
+        <section id="hero" class="hero">
+            <div class="container">
+                <div class="hero">
+                    <div class="hero-content">
+                        <h1 class="hero-title">رعاية قلبك تتمثل في<br>أولوياتنا القصوى</h1>
+                        <p class="hero-text">نقدم أفضل خدمات طب القلب وأمراض الأوعية الدموية باستخدام أحدث التقنيات الطبية وفريق من أمهر الأطباء لضمان سلامتك وصحتك.</p>
+                        <a href="#services" class="btn-appoint" style="font-size: 1.1rem; padding: 12px 30px;">تعرف على خدماتنا</a>
+                    </div>
+                    <div class="hero-image">
+                        <img src="https://picsum.photos/seed/doctor12/500/400" alt="طبيب قلب يفحص مريضاً">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم من نحن -->
+        <section id="about" class="about">
+            <div class="container">
+                <div class="about-container">
+                    <div class="about-img">
+                        <img src="https://picsum.photos/seed/heartmonitor/600/400" alt="جهاز مراقبة القلب">
+                    </div>
+                    <div class="about-text">
+                        <h2>ما هو علم القلب (Cardiology)؟</h2>
+                        <p>علم القلب هو فرع من فروع الطب الباطني الذي يهتم بدراسة وعلاج اضطرابات القلب والأوعية الدموية. يعد القلب المحرك الحيوي للجسم، والحفاظ على صحته هو الأساس لحياة طويلة ومفعمة بالنشاط.</p>
+                        <br>
+                        <p>في عيادتنا، نركز على التشخيص الدقيق والعلاج الوقائي لتجنب المضاعفات المحتملة مثل النوبات القلبية وفشل القلب.</p>
+                        <ul class="feature-list">
+                            <li><i class="fa-solid fa-check-circle"></i> فريق طبي متخصص وذو خبرة عالية.</li>
+                            <li><i class="fa-solid fa-check-circle"></i> أحدث أجهزة القسطرة والتخطيط.</li>
+                            <li><i class="fa-solid fa-check-circle"></i> متابعة مستمرة للحالات المزمنة.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الخدمات -->
+        <section id="services" class="services">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">خدماتنا الطبية</h2>
+                    <p class="section-desc">نقدم مجموعة شاملة من الخدمات التشخيصية والعلاجية للقلب</p>
+                </div>
+                <div class="services-grid">
+                    
+                    <!-- خدمة 1: تم تصحيحها لتكون رابط يعمل بشكل كامل -->
+                    <a href="https://www.mayoclinic.org/ar/diseases-conditions/coronary-artery-disease/symptoms-causes/syc-20350613" target="_blank" class="card">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-heart-crack"></i>
+                        </div>
+                        <h3>أمراض الشرايين التاجية</h3>
+                        <p>اضغط هنا لزيارة صفحة Mayo Clinic للتعرف على الأعراض والأسباب بشكل مفصل.</p>
+                    </a>
+
+                    <!-- خدمة 2 -->
+                    <div class="card">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-wave-square"></i>
+                        </div>
+                        <h3>تخطيط كهربية القلب (ECG)</h3>
+                        <p>فحص دقيق لنشاط القلب الكهربائي للكشف عن اضطرابات النظم (الخفقان) وتضخم عضلة القلب.</p>
+                    </div>
+
+                    <!-- خدمة 3 -->
+                    <div class="card">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-stethoscope"></i>
+                        </div>
+                        <h3>ارتفاع ضغط الدم</h3>
+                        <p>برامج متابعة وعلاج ارتفاع ضغط الدم لتجنب أثره المدمر على الكلى والقلب والدماغ على المدى الطويل.</p>
+                    </div>
+
+                    <!-- خدمة 4 -->
+                    <div class="card">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-user-doctor"></i>
+                        </div>
+                        <h3>فحوصات رياضية</h3>
+                        <p>فحوصات اللياقة البدنية للقلب للرياضيين ولمن يرغب في بدء برنامج رياضي لضمان سلامة القلب.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم النصائح -->
+        <section id="tips" class="tips">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">نصائح لقلب سليم</h2>
+                    <p class="section-desc">خطوات بسيطة يمكنك اتباعها يومياً لتعزيز صحة قلبك</p>
+                </div>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-number">01</div>
+                        <div>
+                            <h4>تناول غذاء صحي</h4>
+                            <p>قلل من الملح والسكريات والدهون المشبعة، وركز على الخضروات والفواكه والحبوب الكاملة.</p>
+                        </div>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-number">02</div>
+                        <div>
+                            <h4>حافظ على نشاطك</h4>
+                            <p>مارس الرياضة لمدة 30 دقيقة على الأقل معظم أيام الأسبوع، مثل المشي السريع أو السباحة.</p>
+                        </div>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-number">03</div>
+                        <div>
+                            <h4>الإقلاع عن التدخين</h4>
+                            <p>التدخين هو أحد أهم أسباب أمراض القلب. الإقلاع عنه يقلل من المخاطر بشكل كبير خلال عام واحد.</p>
+                        </div>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-number">04</div>
+                        <div>
+                            <h4>إدارة التوتر</h4>
+                            <p>الإجهاد المزمن قد يرفع ضغط الدم. جرب تقنيات الاسترخاء واليوغا للحفاظ على هدوئك.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- الفوتر -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="logo" style="color: var(--white); margin-bottom: 15px;">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                        عيادة القلب
+                    </div>
+                    <p>نسعى لتقديم أعلى معايير الرعاية الصحية لمرضانا في بيئة مريحة وآمنة.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#hero">الرئيسية</a></li>
+                        <li><a href="#services">خدماتنا</a></li>
+                        <li><a href="#about">من نحن</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>تواصل معنا</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-location-dot"></i> الرياض، المملكة العربية السعودية</li>
+                        <li><i class="fa-solid fa-phone"></i> 966-12-345-6789+</li>
+                        <li><i class="fa-solid fa-envelope"></i> info@heartclinic.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2023 عيادة القلب الحديثة</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
